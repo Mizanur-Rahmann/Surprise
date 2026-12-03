@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>রাত ১২টার ডায়েরি • চট্টগ্রাম ↔ সিলেট</title>
+
+    <!-- Link Preview Metadata -->
+    <meta
+      property="og:title"
+      content="Midnight Special • চট্টগ্রাম ↔ সিলেট 🌙💐"
+    />
+    <meta
+      property="og:description"
+      content="রাত ১২টার পর কথা বলা সবচেয়ে বেশি কথা বলা মানুষটির জন্য একটি বিশেষ আয়োজন।"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-deep: #070511;
+        --rose: #fb7185;
+        --violet: #a855f7;
+        --gold: #fbbf24;
+      }
+
+      body {
+        font-family: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+        background:
+          radial-gradient(
+            circle at 15% 12%,
+            rgba(251, 113, 133, 0.2) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 85% 22%,
+            rgba(168, 85, 247, 0.22) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 50% 92%,
+            rgba(251, 191, 36, 0.08) 0%,
+            transparent 50%
+          ),
+          linear-gradient(165deg, #070511 0%, #130a24 52%, #080612 100%);
+        color: #f8fafc;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .stars-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          radial-gradient(
+            1.5px 1.5px at 10% 16%,
+            rgba(255, 255, 255, 0.65),
+            transparent
+          ),
+          radial-gradient(
+            1px 1px at 28% 68%,
+            rgba(255, 255, 255, 0.45),
+            transparent
+          ),
+          radial-gradient(
+            1.5px 1.5px at 72% 18%,
+            rgba(255, 255, 255, 0.6),
+            transparent
+          ),
+          radial-gradient(
+            1px 1px at 88% 58%,
+            rgba(255, 255, 255, 0.4),
+            transparent
+          ),
+          radial-gradient(
+            1.5px 1.5px at 54% 84%,
+            rgba(255, 255, 255, 0.5),
+            transparent
+          ),
+          radial-gradient(
+            1px 1px at 92% 88%,
+            rgba(251, 191, 36, 0.45),
+            transparent
+          );
+        animation: twinkle 6s ease-in-out infinite alternate;
+      }
+
+      @keyframes twinkle {
+        0% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .glass {
+        background: rgba(17, 12, 34, 0.8);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow:
+          0 25px 65px -15px rgba(0, 0, 0, 0.78),
+          0 0 0 1px rgba(251, 113, 133, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .shake {
+        animation: shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+
+      @keyframes shake {
+        10%,
+        90% {
+          transform: translate3d(-2px, 0, 0);
+        }
+        20%,
+        80% {
+          transform: translate3d(4px, 0, 0);
+        }
+        30%,
+        50%,
+        70% {
+          transform: translate3d(-6px, 0, 0);
+        }
+        40%,
+        60% {
+          transform: translate3d(6px, 0, 0);
+        }
+      }
+
+      .card-enter {
+        animation: cardEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes cardEnter {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      input[type="range"].talk-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        outline: none;
+      }
+
+      input[type="range"].talk-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #fb7185, #fbbf24);
+        border: 2px solid #fff;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(251, 113, 133, 0.5);
+      }
+    </style>
+  </head>
+  <body class="flex items-center justify-center p-3.5 sm:p-6 select-none">
+    <div class="stars-layer"></div>
+
+    <!-- Optional background audio file slot (drop assets/bgm.mp3 if desired) -->
+    <audio id="bgm-audio" loop preload="none">
+      <source src="assets/bgm.mp3" type="audio/mpeg" />
+    </audio>
+
+    <main class="w-full max-w-md relative z-10 py-2">
+      <!-- TOP BAR: PROGRESS + AUDIO CONTROLS -->
+      <div class="mb-3.5 px-1">
+        <div
+          class="flex items-center justify-between gap-2 text-xs text-slate-300/85 mb-2"
+        >
+          <span id="stage-label" class="font-semibold text-pink-200/95"
+            >স্টপ ০১ • গেটকিপার</span
+          >
+          <div class="flex items-center gap-1.5">
+            <button
+              id="bgm-toggle"
+              onclick="toggleBgm()"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-slate-200 hover:bg-white/10 transition cursor-pointer"
+            >
+              <span id="bgm-icon">🎵</span>
+              <span id="bgm-label">মিউজিক</span>
+            </button>
+            <button
+              id="sfx-toggle"
+              onclick="toggleSfx()"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-slate-200 hover:bg-white/10 transition cursor-pointer"
+            >
+              <span id="sfx-icon">🔊</span>
+              <span id="sfx-label">সাউন্ড</span>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div
+            id="progress-bar"
+            class="h-full bg-gradient-to-r from-rose-400 via-pink-500 to-amber-300 rounded-full transition-all duration-500 ease-out"
+            style="width: 14.28%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- STAGE 1: MIDNIGHT PIN LOCK -->
+      <section
+        id="stage-1"
+        class="glass rounded-3xl p-6 text-center card-enter"
+      >
+        <div
+          class="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-gradient-to-br from-rose-500/20 to-amber-300/15 border border-pink-400/30 flex items-center justify-center"
+        >
+          <!-- Beli (বেলি) Flower SVG -->
+          <svg
+            class="w-8 h-8"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="বেলি ফুল"
+          >
+            <ellipse
+              cx="32"
+              cy="14"
+              rx="7"
+              ry="11"
+              fill="#fffdf7"
+              stroke="#fbcfe8"
+              stroke-width="1.5"
+            />
+            <ellipse
+              cx="49"
+              cy="26"
+              rx="7"
+              ry="11"
+              transform="rotate(72 49 26)"
+              fill="#fffdf7"
+              stroke="#fbcfe8"
+              stroke-width="1.5"
+            />
+            <ellipse
+              cx="43"
+              cy="47"
+              rx="7"
+              ry="11"
+              transform="rotate(144 43 47)"
+              fill="#fffdf7"
+              stroke="#fbcfe8"
+              stroke-width="1.5"
+            />
+            <ellipse
+              cx="21"
+              cy="47"
+              rx="7"
+              ry="11"
+              transform="rotate(216 21 47)"
+              fill="#fffdf7"
+              stroke="#fbcfe8"
+              stroke-width="1.5"
+            />
+            <ellipse
+              cx="15"
+              cy="26"
+              rx="7"
+              ry="11"
+              transform="rotate(288 15 26)"
+              fill="#fffdf7"
+              stroke="#fbcfe8"
+              stroke-width="1.5"
+            />
+            <circle cx="32" cy="32" r="6.5" fill="#fde047" />
+            <circle cx="32" cy="32" r="3" fill="#f59e0b" />
+          </svg>
+        </div>
+
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-amber-200/90 mb-2.5"
+        >
+          <span>চট্টগ্রাম</span>
+          <span>↔</span>
+          <span>সিলেট</span>
+          <span>• AFTER 12 AM</span>
+        </div>
+
+        <p
+          id="login-greeting"
+          class="text-sm font-semibold text-pink-200 mb-1"
+        ></p>
+        <h1 class="text-2xl font-bold tracking-tight mb-1">
+          রাত ১২টার সিক্রেট ফাইল
+        </h1>
+        <p
+          id="pin-hint"
+          class="text-sm text-slate-300/90 mb-5 leading-relaxed"
+        ></p>
+
+        <input
+          id="pin-input"
+          type="tel"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="• • • •"
+          class="w-44 text-center text-2xl tracking-[0.45em] font-bold bg-black/45 border border-white/15 rounded-2xl py-3 px-4 text-white focus:outline-none focus:border-pink-400 transition mb-2"
+        />
+        <p
+          id="pin-error"
+          class="text-xs text-rose-400 min-h-[1.25rem] mb-4 font-medium"
+        ></p>
+
+        <button
+          onclick="checkPin()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-violet-500 font-bold text-sm text-white shadow-lg shadow-rose-500/25 active:scale-[0.98] transition cursor-pointer"
+        >
+          লক খুলে ভেতরে চলো →
+        </button>
+      </section>
+
+      <!-- STAGE 2: CHATTERBOX METER -->
+      <section id="stage-2" class="glass rounded-3xl p-6 hidden card-enter">
+        <div
+          class="flex items-center justify-between text-xs font-semibold text-pink-300 mb-1"
+        >
+          <span>CHATTERBOX ANALYZER</span>
+          <span>০২ / ০৭</span>
+        </div>
+
+        <h2 class="text-xl font-bold mb-1">কথার স্পিড মিটার</h2>
+        <p class="text-xs text-slate-300/85 mb-4 leading-relaxed">
+          রাত ১২টার পর কথা শুরু করলে ঘড়ির কাঁটা কেন উড়ে যায়, সেটা একটু যাচাই করে
+          নিই। স্লাইডার নাড়াও বা বুস্ট চাপো!
+        </p>
+
+        <!-- Optional Route Visual Banner -->
+        <div
+          class="mb-4 rounded-2xl overflow-hidden border border-white/10 bg-black/35 relative"
+        >
+          <img
+            id="route-img"
+            src="assets/chattogram-sylhet.jpg"
+            alt="চট্টগ্রাম থেকে সিলেট রাতের যাত্রা"
+            class="w-full h-28 object-cover opacity-80"
+            onerror="
+              this.style.display = 'none';
+              document
+                .getElementById('route-fallback')
+                .classList.remove('hidden');
+            "
+          />
+          <div
+            id="route-fallback"
+            class="hidden p-3.5 bg-gradient-to-r from-rose-500/15 via-violet-500/15 to-amber-500/10 flex items-center justify-between text-xs"
+          >
+            <span class="font-bold text-pink-200">🌊 চট্টগ্রাম</span>
+            <span class="text-slate-300">••••• রাতের আড্ডা •••••</span>
+            <span class="font-bold text-amber-200">🍃 সিলেট</span>
+          </div>
+        </div>
+
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-4 mb-4">
+          <div class="flex items-baseline justify-between mb-2">
+            <span class="text-xs text-slate-300">কথার মাত্রা</span>
+            <span
+              id="talk-percent"
+              class="text-2xl font-extrabold text-amber-300"
+              >65%</span
+            >
+          </div>
+
+          <input
+            id="talk-slider"
+            type="range"
+            min="10"
+            max="150"
+            value="65"
+            oninput="updateTalkMeter(this.value)"
+            class="w-full talk-slider mb-3"
+          />
+
+          <div class="flex items-center justify-between gap-2">
+            <p
+              id="talk-status"
+              class="text-xs text-pink-200 font-medium leading-snug"
+            ></p>
+            <button
+              type="button"
+              onclick="boostTalkMeter()"
+              class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-bold hover:bg-amber-400/25 active:scale-95 transition cursor-pointer"
+            >
+              +২৫% বুস্ট
+            </button>
+          </div>
+        </div>
+
+        <button
+          onclick="goToStage(3)"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-violet-500 font-bold text-sm text-white shadow-lg shadow-rose-500/25 active:scale-[0.98] transition cursor-pointer"
+        >
+          স্বীকার করলাম, পরের ধাপে চলো →
+        </button>
+      </section>
+
+      <!-- STAGE 3: MIDNIGHT & DISTANCE RULES -->
+      <section id="stage-3" class="glass rounded-3xl p-6 hidden card-enter">
+        <div
+          class="flex items-center justify-between text-xs font-semibold text-pink-300 mb-1"
+        >
+          <span>MIDNIGHT & DISTANCE RULES</span>
+          <span>০৩ / ০৭</span>
+        </div>
+
+        <h2 class="text-xl font-bold mb-1">রাতজাগা ফ্রেন্ডশিপ শর্তাবলি</h2>
+        <p class="text-xs text-slate-300/85 mb-4">
+          চট্টগ্রাম আর সিলেটের দূরত্ব সামলাতে নিচের নিয়মগুলোতে টিক দাও:
+        </p>
+
+        <div id="rules-list" class="space-y-2.5 mb-5 text-sm"></div>
+
+        <button
+          id="rules-btn"
+          disabled
+          onclick="goToStage(4)"
+          class="w-full py-3.5 rounded-2xl bg-white/10 text-slate-400 font-bold text-sm transition cursor-not-allowed"
+        >
+          সব শর্তে রাজি, সামনে চলো →
+        </button>
+      </section>
+
+      <!-- STAGE 4: FLOWER & SAREE PICKER -->
+      <section id="stage-4" class="glass rounded-3xl p-6 hidden card-enter">
+        <div
+          class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-1"
+        >
+          <span>FLOWERS & SAREE EDITION</span>
+          <span>০৪ / ০৭</span>
+        </div>
+
+        <h2 class="text-xl font-bold mb-1">ফুল আর শাড়ির পছন্দ</h2>
+        <p class="text-xs text-slate-300/85 mb-3.5">
+          ভবিষ্যতে দেখা হলে কোন ফুল আর শাড়ির ভাইবটা সবচেয়ে জমে? একটা করে বেছে
+          নাও:
+        </p>
+
+        <!-- Optional Aesthetic Floral/Saree Visual -->
+        <div
+          class="mb-4 rounded-2xl overflow-hidden border border-white/10 bg-black/35"
+        >
+          <img
+            src="assets/flowers-saree.jpg"
+            alt="ফুল ও শাড়ির আয়োজন"
+            class="w-full h-24 object-cover opacity-85"
+            onerror="this.parentElement.style.display = 'none'"
+          />
+        </div>
+
+        <div class="mb-4">
+          <div class="text-xs font-bold text-pink-200 mb-2">💐 পছন্দের ফুল</div>
+          <div id="flower-options" class="grid grid-cols-2 gap-2 text-xs"></div>
+        </div>
+
+        <div class="mb-5">
+          <div class="text-xs font-bold text-amber-200 mb-2">
+            🥻 পছন্দের শাড়ির ভাইব
+          </div>
+          <div id="saree-options" class="grid grid-cols-2 gap-2 text-xs"></div>
+        </div>
+
+        <button
+          id="style-btn"
+          disabled
+          onclick="goToStage(5)"
+          class="w-full py-3.5 rounded-2xl bg-white/10 text-slate-400 font-bold text-sm transition cursor-not-allowed"
+        >
+          পছন্দ লক করো, পরের ধাপে চলো →
+        </button>
+      </section>
+
+      <!-- STAGE 5: RUNAWAY "না" BUTTON + 3-CLICK PLAYFUL "হ্যাঁ" -->
+      <section
+        id="stage-5"
+        class="glass rounded-3xl p-6 text-center hidden card-enter"
+      >
+        <div
+          class="flex items-center justify-between text-xs font-semibold text-pink-300 mb-2"
+        >
+          <span>FIRST MEETUP CHECK</span>
+          <span>০৫ / ০৭</span>
+        </div>
+
+        <div class="text-4xl mb-2.5">🌸🥻☕</div>
+        <h2
+          id="question-title"
+          class="text-xl font-bold leading-snug mb-2"
+        ></h2>
+        <p
+          id="question-sub"
+          class="text-sm text-slate-300/85 mb-4 leading-relaxed"
+        ></p>
+
+        <p
+          id="yes-comment"
+          class="text-xs text-amber-200 min-h-[1.5rem] mb-5 font-semibold leading-snug"
+        ></p>
+
+        <div class="flex items-center justify-center gap-4 min-h-[66px]">
+          <button
+            id="yes-btn"
+            type="button"
+            onclick="handleYesClick()"
+            class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-bold text-base shadow-lg shadow-emerald-400/25 transition-all duration-200 z-10 cursor-pointer"
+          >
+            হ্যাঁ, অবশ্যই! ✨
+          </button>
+
+          <button
+            id="no-btn"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-white/10 border border-white/15 text-slate-200 font-semibold text-sm transition-all duration-150 cursor-pointer select-none"
+          >
+            না, থাক
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 6: FIRST MEETUP PASS + SECRET DRAWER -->
+      <section
+        id="stage-6"
+        class="glass rounded-3xl p-6 hidden card-enter border-pink-400/35 relative overflow-hidden"
+      >
+        <div
+          class="absolute -top-14 -right-14 w-40 h-40 bg-rose-500/20 rounded-full blur-2xl pointer-events-none"
+        ></div>
+        <div
+          class="absolute -bottom-14 -left-14 w-40 h-40 bg-violet-500/20 rounded-full blur-2xl pointer-events-none"
+        ></div>
+
+        <div
+          class="flex items-center justify-between border-b border-dashed border-white/20 pb-3 mb-4"
+        >
+          <div>
+            <span
+              class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold"
+              >Chattogram ↔ Sylhet Pass</span
+            >
+            <h2 class="text-xl font-bold mt-0.5">ফার্স্ট মিটআপ টিকিট 💐🎟️</h2>
+          </div>
+          <span
+            class="px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-300 text-xs font-bold border border-emerald-400/30"
+          >
+            CONFIRMED
+          </span>
+        </div>
+
+        <div
+          class="space-y-2.5 text-sm mb-4 bg-black/35 rounded-2xl p-4 border border-white/10"
+        >
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-400">রুট</span>
+            <span class="font-semibold text-pink-200 text-right"
+              >চট্টগ্রাম ↔ সিলেট</span
+            >
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-400">পছন্দের ফুল</span>
+            <span
+              id="pass-flower"
+              class="font-semibold text-amber-200 text-right"
+            ></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-400">শাড়ির ভাইব</span>
+            <span
+              id="pass-saree"
+              class="font-semibold text-rose-200 text-right"
+            ></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-400">কথার কোটা</span>
+            <span class="font-semibold text-right"
+              >কমপক্ষে ৩ ঘণ্টা (নন-স্টপ)</span
+            >
+          </div>
+        </div>
+
+        <!-- Expandable Secret Note Drawer -->
+        <div class="mb-4">
+          <button
+            type="button"
+            onclick="toggleSecretDrawer()"
+            class="w-full py-2.5 px-3.5 rounded-2xl bg-white/5 border border-white/15 text-xs font-bold text-amber-200 flex items-center justify-between hover:bg-white/10 transition cursor-pointer"
+          >
+            <span>💌 গোপন নোট খুলুন</span>
+            <span id="drawer-arrow">▼</span>
+          </button>
+          <div
+            id="secret-drawer"
+            class="hidden mt-2 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-300/20 text-xs text-slate-100 leading-relaxed"
+          >
+            <p id="secret-note-text"></p>
+          </div>
+        </div>
+
+        <button
+          onclick="goToStage(7)"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-rose-500 to-violet-500 font-bold text-sm text-slate-950 shadow-lg transition active:scale-[0.98] cursor-pointer"
+        >
+          এবার তোমার কিছু লেখার পালা →
+        </button>
+      </section>
+
+      <!-- STAGE 7: HER REPLY BOX (FORMSPREE) + YOUR OWN THANKS -->
+      <section id="stage-7" class="glass rounded-3xl p-6 hidden card-enter">
+        <div
+          class="flex items-center justify-between text-xs font-semibold text-pink-300 mb-1"
+        >
+          <span>YOUR TURN TO WRITE</span>
+          <span>০৭ / ০৭ • শেষ ধাপ</span>
+        </div>
+
+        <!-- Form View -->
+        <div id="reply-form-view">
+          <h2 class="text-xl font-bold mb-1">তোমার জন্য খোলা পাতা ✍️</h2>
+          <p class="text-xs text-slate-300/85 mb-3.5 leading-relaxed">
+            যা মন চায় লেখো—কোনো দুষ্টুমি, দেখা হওয়ার শর্ত, পছন্দের ফুলের আবদার,
+            কিংবা রাত ১২টার কোনো কথা। সরাসরি আমার কাছে পৌঁছে যাবে!
+          </p>
+
+          <textarea
+            id="her-reply"
+            rows="4"
+            placeholder="এখানে তোমার কথাগুলো লেখো..."
+            class="w-full rounded-2xl bg-black/45 border border-white/15 p-3.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-pink-400 transition mb-3 resize-none"
+          ></textarea>
+
+          <button
+            id="send-reply-btn"
+            type="button"
+            onclick="submitToFormspree()"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-violet-500 text-white font-bold text-sm shadow-lg shadow-rose-500/25 active:scale-[0.98] transition cursor-pointer"
+          >
+            💌 লেখাটি পাঠিয়ে দাও
+          </button>
+
+          <p
+            id="send-error"
+            class="text-xs text-center text-rose-400 min-h-[1.25rem] mt-2 font-medium"
+          ></p>
+        </div>
+
+        <!-- Custom Thank-You View (Stays on your page, never redirects to Formspree) -->
+        <div id="final-thanks-view" class="hidden text-center py-4">
+          <div class="text-4xl mb-3">🌸✨🌙</div>
+          <h3
+            id="thanks-heading"
+            class="text-xl font-bold text-amber-200 mb-2"
+          ></h3>
+          <p
+            id="thanks-message"
+            class="text-sm text-slate-200/90 leading-relaxed mb-4"
+          ></p>
+          <div
+            class="inline-block px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-pink-200"
+          >
+            শুভ রাত্রি • আবার দেখা হবে কথায় 💐
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // =========================================================================
+      // এখানে আপনার পছন্দমতো তথ্য, পিন, ফর্মস্প্রি লিংক ও কথাগুলো কাস্টমাইজ করুন
+      // =========================================================================
+      const CONFIG = {
+        herName: "জয়িতা", // এখানে তার নাম লিখে দাও
+        pin: "1211", // ৪ সংখ্যার পিন
+        pinHint: "হিন্ট: আমাদের প্রথম কথা বলার তারিখ (৪ ডিজিট)",
+        formspreeEndpoint: "https://formspree.io/f/myejgejq", // তোমার Formspree লিংক বসাও
+        wrongPinMessages: [
+          "ভুল পিন! এত কথা বলো, তাও পিন মনে নেই? 😅",
+          "নাহ, হয়নি! রাত ১২টার পর কি মাথার সার্কিট স্লো হয়ে যায়?",
+          "আবার ভুল! আরেকটু ভেবে দেখো তো 😉",
+        ],
+        rules: [
+          "রাত ১২টার পর কথা শুরু করলে হুট করে 'ঘুম পাচ্ছে' বলে না জানিয়ে গায়েব হওয়া যাবে না।",
+          "চট্টগ্রাম থেকে সিলেট বা সিলেট থেকে চট্টগ্রাম—যে কোনো যাতায়াতে প্রথম দেখাটা অবশ্যই হবে।",
+          "দেখার দিন শাড়ি আর পছন্দের ফুলের আবদার জমলে সেটাও হাসিমুখে মানতে হবে।",
+          "তোমার পছন্দের জায়গায় নিয়ে যেতে হবে।",
+        ],
+        flowerOptions: [
+          "রজনীগন্ধা 🤍",
+          "লাল/গোলাপি গোলাপ 🌹",
+          "বকুল বা বেলি 🌸",
+          "যেকোনো তাজা ফুল 💐",
+        ],
+        sareeOptions: [
+          "ক্লাসিক জামদানি / সুতি 🥻",
+          "সফট সিল্ক / জর্জেট ✨",
+          "কালো বা ডার্ক শেড 🖤",
+          "মুডের ওপর নির্ভর করবে 😊",
+        ],
+        questionTitle:
+          "ভবিষ্যতে আমি সিলেটে বা তুমি চট্টগ্রামে গেলে, প্রথম দেখাটা জমে যাবে তো?",
+        questionSub:
+          "দূরত্ব দূরত্বেই থাকুক—দেখা হলে এক কাপ কফি, জমে থাকা অনেক কথা, আর শাড়ি-ফুলের দারুণ একটা সময় বাকি থাকবে!",
+        yesPlayfulComments: [
+          "প্রথম ক্লিক! এতেই রাজি? আরেকবার চাপ দিয়ে প্রমাণ করো 😉",
+          "দ্বিতীয় ক্লিক! একটু দুষ্টুমি না করলে কি চলে? আর একটাবার চাপো ✨",
+        ],
+        yesButtonLabels: [
+          "হ্যাঁ, অবশ্যই! ✨",
+          "আরেকবার চাপো 😉",
+          "এই তো, কনফার্ম! 🎉",
+        ],
+        noButtonTaunts: [
+          "ধরতে পারবে না 😂",
+          "এত কথা বলো, বাটন ধরতে এত দেরি?",
+          "Error 404: 'না' অপশন খুঁজে পাওয়া যায়নি",
+          "রাত ১২টার পর 'না' বলার নিয়ম নেই 😉",
+          "আরে বাটনটা পালাচ্ছে কেন?!",
+          "সবুজ বাটনটা দেখতে পাচ্ছ? ওটাই চাপো 🌸",
+        ],
+        secretNote:
+          "দুষ্টুমি বাদে সত্যিই—তোমার সাথে রাতের এই কথাগুলো খুব ভালো লাগে। আমরা এখনো দেখা করিনি, তবু কথা বলতে বলতে মনে হয় চেনাজানাটা বেশ সহজ। একদিন চট্টগ্রাম বা সিলেটে দেখা হলে প্রথম আড্ডাটা অনেক সুন্দর হবে—এইটুকুই কথা।",
+        thanksHeading: "ধন্যবাদ জয়িতা, তোমার কথা পৌঁছে গেছে! 💌",
+        thanksMessage:
+          "সময় নিয়ে পুরোটা দেখার জন্য আর নিজের কথাগুলো লেখার জন্য অনেক ধন্যবাদ।",
+      };
+      // =========================================================================
+
+      let selectedFlower = "";
+      let selectedSaree = "";
+      let sfxEnabled = true;
+      let bgmPlaying = false;
+      let audioCtx = null;
+
+      // Populate static UI
+      document.getElementById("login-greeting").textContent =
+        `হ্যালো ${CONFIG.herName}, কেমন আছো? 🌸`;
+      document.getElementById("pin-hint").textContent = CONFIG.pinHint;
+      document.getElementById("question-title").textContent =
+        CONFIG.questionTitle;
+      document.getElementById("question-sub").textContent = CONFIG.questionSub;
+      document.getElementById("secret-note-text").textContent =
+        CONFIG.secretNote;
+      document.getElementById("thanks-heading").textContent =
+        CONFIG.thanksHeading;
+      document.getElementById("thanks-message").textContent =
+        CONFIG.thanksMessage;
+
+      // Render Rules
+      const rulesList = document.getElementById("rules-list");
+      CONFIG.rules.forEach((rule) => {
+        rulesList.innerHTML += `
+        <label class="flex items-start gap-3 p-3 rounded-2xl bg-black/35 border border-white/10 cursor-pointer hover:border-pink-400/40 transition">
+          <input type="checkbox" onchange="validateRules()" class="rule-cb mt-1 w-4 h-4 accent-pink-500 rounded shrink-0" />
+          <span class="text-slate-200 leading-snug text-xs sm:text-sm">${rule}</span>
+        </label>
+      `;
+      });
+
+      // Render Flower & Saree Pills
+      const flowerContainer = document.getElementById("flower-options");
+      CONFIG.flowerOptions.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.className =
+          "py-2.5 px-3 rounded-xl bg-black/35 border border-white/10 text-slate-200 font-semibold hover:border-pink-400/40 transition cursor-pointer text-left";
+        btn.onclick = () => selectChoice("flower", opt, btn);
+        flowerContainer.appendChild(btn);
+      });
+
+      const sareeContainer = document.getElementById("saree-options");
+      CONFIG.sareeOptions.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.className =
+          "py-2.5 px-3 rounded-xl bg-black/35 border border-white/10 text-slate-200 font-semibold hover:border-amber-300/40 transition cursor-pointer text-left";
+        btn.onclick = () => selectChoice("saree", opt, btn);
+        sareeContainer.appendChild(btn);
+      });
+
+      function selectChoice(type, value, clickedBtn) {
+        playSfx("tap");
+        if (type === "flower") {
+          selectedFlower = value;
+          Array.from(flowerContainer.children).forEach((b) => {
+            b.className =
+              "py-2.5 px-3 rounded-xl bg-black/35 border border-white/10 text-slate-200 font-semibold hover:border-pink-400/40 transition cursor-pointer text-left";
+          });
+          clickedBtn.className =
+            "py-2.5 px-3 rounded-xl bg-pink-500/25 border border-pink-400 text-white font-bold transition cursor-pointer text-left";
+        } else {
+          selectedSaree = value;
+          Array.from(sareeContainer.children).forEach((b) => {
+            b.className =
+              "py-2.5 px-3 rounded-xl bg-black/35 border border-white/10 text-slate-200 font-semibold hover:border-amber-300/40 transition cursor-pointer text-left";
+          });
+          clickedBtn.className =
+            "py-2.5 px-3 rounded-xl bg-amber-400/20 border border-amber-300 text-amber-100 font-bold transition cursor-pointer text-left";
+        }
+
+        const styleBtn = document.getElementById("style-btn");
+        if (selectedFlower && selectedSaree) {
+          styleBtn.disabled = false;
+          styleBtn.className =
+            "w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-violet-500 text-white font-bold text-sm shadow-lg shadow-rose-500/25 active:scale-[0.98] transition cursor-pointer";
+        }
+      }
+
+      // Audio helpers (Web Audio API chimes + optional BGM element)
+      function playSfx(type) {
+        if (!sfxEnabled) return;
+        try {
+          if (!audioCtx)
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === "unlock") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.18);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.26);
+          } else if (type === "dodge") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(230, now + 0.11);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          } else if (type === "tap") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(600, now);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } else if (type === "success") {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              o.type = "sine";
+              o.frequency.setValueAtTime(freq, now + idx * 0.08);
+              g.gain.setValueAtTime(0.08, now + idx * 0.08);
+              g.gain.exponentialRampToValueAtTime(
+                0.001,
+                now + idx * 0.08 + 0.28,
+              );
+              o.start(now + idx * 0.08);
+              o.stop(now + idx * 0.08 + 0.3);
+            });
+          }
+        } catch (_) {}
+      }
+
+      function toggleSfx() {
+        sfxEnabled = !sfxEnabled;
+        document.getElementById("sfx-icon").textContent = sfxEnabled
+          ? "🔊"
+          : "🔇";
+      }
+
+      function toggleBgm() {
+        const audio = document.getElementById("bgm-audio");
+        const label = document.getElementById("bgm-label");
+        const icon = document.getElementById("bgm-icon");
+        if (!bgmPlaying) {
+          audio
+            .play()
+            .then(() => {
+              bgmPlaying = true;
+              icon.textContent = "⏸️";
+              label.textContent = "পজ";
+            })
+            .catch(() => {
+              label.textContent = "ফাইল নেই";
+            });
+        } else {
+          audio.pause();
+          bgmPlaying = false;
+          icon.textContent = "🎵";
+          label.textContent = "মিউজিক";
+        }
+      }
+
+      // Stage 1: PIN
+      let wrongCount = 0;
+      document.getElementById("pin-input").addEventListener("keyup", (e) => {
+        if (e.key === "Enter") checkPin();
+      });
+
+      function checkPin() {
+        const input = document.getElementById("pin-input");
+        const error = document.getElementById("pin-error");
+        if (input.value.trim() === CONFIG.pin) {
+          error.textContent = "";
+          playSfx("unlock");
+          updateTalkMeter(document.getElementById("talk-slider").value);
+          goToStage(2);
+        } else {
+          playSfx("dodge");
+          error.textContent =
+            CONFIG.wrongPinMessages[
+              wrongCount % CONFIG.wrongPinMessages.length
+            ];
+          wrongCount++;
+          input.classList.remove("shake");
+          void input.offsetWidth;
+          input.classList.add("shake");
+          input.value = "";
+        }
+      }
+
+      // Stage 2: Chatterbox Meter
+      function updateTalkMeter(val) {
+        const num = Number(val);
+        document.getElementById("talk-percent").textContent = `${num}%`;
+        const statusEl = document.getElementById("talk-status");
+        if (num < 50) {
+          statusEl.textContent =
+            "আজকে কি একটু শান্ত মুডে আছ? বিশ্বাস করা কঠিন!";
+        } else if (num <= 100) {
+          statusEl.textContent =
+            "রাত ১২টার পর নিয়মিত আড্ডার গতি—একটু পরই ভোরের আভাস!";
+        } else {
+          statusEl.textContent =
+            "ওভারলোডেড! রাত ১২টার পর নন-স্টপ রেডিও স্টেশন চালু হয়ে গেছে 🎙️";
+        }
+      }
+
+      function boostTalkMeter() {
+        playSfx("tap");
+        const slider = document.getElementById("talk-slider");
+        const next = Math.min(150, Number(slider.value) + 25);
+        slider.value = next;
+        updateTalkMeter(next);
+      }
+
+      // Stage 3: Rules
+      function validateRules() {
+        const boxes = document.querySelectorAll(".rule-cb");
+        const allChecked = Array.from(boxes).every((cb) => cb.checked);
+        const btn = document.getElementById("rules-btn");
+        if (allChecked) {
+          btn.disabled = false;
+          btn.className =
+            "w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-violet-500 text-white font-bold text-sm shadow-lg shadow-rose-500/25 active:scale-[0.98] transition cursor-pointer";
+        } else {
+          btn.disabled = true;
+          btn.className =
+            "w-full py-3.5 rounded-2xl bg-white/10 text-slate-400 font-bold text-sm transition cursor-not-allowed";
+        }
+      }
+
+      // Stage 5: Mobile-First Runaway "না" Button + 3-Click Playful "হ্যাঁ"
+      let dodgeCount = 0;
+      let yesScale = 1;
+      let yesClickCount = 0;
+      let lastDodgeTime = 0;
+
+      const noBtnEl = document.getElementById("no-btn");
+      if (noBtnEl) {
+        noBtnEl.addEventListener(
+          "touchstart",
+          function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dodgeButton();
+          },
+          { passive: false },
+        );
+        noBtnEl.addEventListener("mouseenter", dodgeButton);
+        noBtnEl.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dodgeButton();
+        });
+      }
+
+      function dodgeButton() {
+        const now = Date.now();
+        if (now - lastDodgeTime < 140) return;
+        lastDodgeTime = now;
+
+        playSfx("dodge");
+        const noBtn = document.getElementById("no-btn");
+        const yesBtn = document.getElementById("yes-btn");
+
+        if (noBtn.parentElement !== document.body) {
+          document.body.appendChild(noBtn);
+        }
+
+        noBtn.style.display = "inline-flex";
+        noBtn.style.alignItems = "center";
+        noBtn.style.justifyContent = "center";
+        noBtn.style.position = "fixed";
+        noBtn.style.zIndex = "9999";
+        noBtn.style.maxWidth = "calc(100vw - 32px)";
+        noBtn.style.whiteSpace = "nowrap";
+        noBtn.textContent =
+          CONFIG.noButtonTaunts[dodgeCount % CONFIG.noButtonTaunts.length];
+
+        const rect = noBtn.getBoundingClientRect();
+        const btnW = rect.width || 140;
+        const btnH = rect.height || 48;
+
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        const vh = document.documentElement.clientHeight || window.innerHeight;
+        const pad = 18;
+
+        const maxX = Math.max(pad, vw - btnW - pad);
+        const maxY = Math.max(pad, vh - btnH - pad);
+
+        const randX = Math.floor(pad + Math.random() * Math.max(1, maxX - pad));
+        const randY = Math.floor(pad + Math.random() * Math.max(1, maxY - pad));
+
+        noBtn.style.left = `${randX}px`;
+        noBtn.style.top = `${randY}px`;
+
+        dodgeCount++;
+        yesScale = Math.min(1.32, yesScale + 0.05);
+        yesBtn.style.transform = `scale(${yesScale})`;
+      }
+
+      function handleYesClick() {
+        yesClickCount++;
+        const yesBtn = document.getElementById("yes-btn");
+        const commentEl = document.getElementById("yes-comment");
+
+        if (yesClickCount < 3) {
+          playSfx("tap");
+          commentEl.textContent =
+            CONFIG.yesPlayfulComments[
+              (yesClickCount - 1) % CONFIG.yesPlayfulComments.length
+            ];
+          yesBtn.textContent =
+            CONFIG.yesButtonLabels[
+              yesClickCount % CONFIG.yesButtonLabels.length
+            ];
+
+          // Playful nudge so she taps it again
+          const nudgeX = yesClickCount === 1 ? 14 : -14;
+          yesScale = Math.min(1.22, yesScale + 0.06);
+          yesBtn.style.transform = `translateX(${nudgeX}px) scale(${yesScale})`;
+          return;
+        }
+
+        // 3rd click confirms and moves to Stage 6 Pass
+        const noBtn = document.getElementById("no-btn");
+        if (noBtn) noBtn.style.display = "none";
+
+        document.getElementById("pass-flower").textContent =
+          selectedFlower || "পছন্দের ফুল 💐";
+        document.getElementById("pass-saree").textContent =
+          selectedSaree || "পছন্দের শাড়ি 🥻";
+
+        playSfx("success");
+        goToStage(6);
+
+        confetti({
+          particleCount: 95,
+          spread: 72,
+          origin: { y: 0.6 },
+          colors: ["#fb7185", "#fbbf24", "#c084fc", "#34d399"],
+        });
+        setTimeout(() => {
+          confetti({
+            particleCount: 55,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0.05 },
+            colors: ["#fb7185", "#fbbf24", "#ffffff"],
+          });
+          confetti({
+            particleCount: 55,
+            angle: 120,
+            spread: 55,
+            origin: { x: 0.95 },
+            colors: ["#c084fc", "#fb7185", "#ffffff"],
+          });
+        }, 280);
+      }
+
+      function toggleSecretDrawer() {
+        playSfx("tap");
+        const drawer = document.getElementById("secret-drawer");
+        const arrow = document.getElementById("drawer-arrow");
+        const isHidden = drawer.classList.contains("hidden");
+        drawer.classList.toggle("hidden", !isHidden);
+        arrow.textContent = isHidden ? "▲" : "▼";
+      }
+
+      // Stage 7: Submit via Formspree & Show Your Own Thank-You View
+      async function submitToFormspree() {
+        const replyInput = document.getElementById("her-reply");
+        const errorEl = document.getElementById("send-error");
+        const sendBtn = document.getElementById("send-reply-btn");
+        const reply = replyInput.value.trim();
+
+        if (!reply) {
+          errorEl.textContent = "আগে ছোট্ট করে কিছু লিখে নাও ✍️";
+          replyInput.focus();
+          return;
+        }
+
+        errorEl.textContent = "";
+        sendBtn.disabled = true;
+        sendBtn.textContent = "পাঠানো হচ্ছে... ⏳";
+
+        try {
+          const response = await fetch(CONFIG.formspreeEndpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              name: CONFIG.herName,
+              route: "চট্টগ্রাম ↔ সিলেট",
+              selected_flower: selectedFlower || "নির্বাচিত হয়নি",
+              selected_saree: selectedSaree || "নির্বাচিত হয়নি",
+              message: reply,
+            }),
+          });
+
+          if (response.ok) {
+            playSfx("success");
+            document.getElementById("reply-form-view").classList.add("hidden");
+            document
+              .getElementById("final-thanks-view")
+              .classList.remove("hidden");
+
+            confetti({
+              particleCount: 80,
+              spread: 65,
+              origin: { y: 0.6 },
+              colors: ["#fb7185", "#fbbf24", "#c084fc", "#34d399"],
+            });
+          } else {
+            throw new Error("Formspree error");
+          }
+        } catch (_) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "💌 লেখাটি পাঠিয়ে দাও";
+          errorEl.textContent =
+            "পাঠাতে সমস্যা হয়েছে—ইন্টারনেট বা Formspree লিংক চেক করে আবার চেষ্টা করো!";
+        }
+      }
+
+      function goToStage(stageNum) {
+        for (let i = 1; i <= 7; i++) {
+          const el = document.getElementById(`stage-${i}`);
+          if (i === stageNum) {
+            el.classList.remove("hidden");
+            el.classList.remove("card-enter");
+            void el.offsetWidth;
+            el.classList.add("card-enter");
+          } else {
+            el.classList.add("hidden");
+          }
+        }
+
+        const noBtn = document.getElementById("no-btn");
+        if (noBtn) {
+          noBtn.style.display = stageNum === 5 ? "inline-flex" : "none";
+        }
+
+        const labels = {
+          1: "স্টপ ০১ • গেটকিপার",
+          2: "স্টপ ০২ • কথার স্টেশন",
+          3: "স্টপ ০৩ • রাতের রুলস",
+          4: "স্টপ ০৪ • ফুল-শাড়ি পিক",
+          5: "স্টপ ০৫ • দেখা হবে তো?",
+          6: "স্টপ ০৬ • বোর্ডিং পাস",
+          7: "স্টপ ০৭ • তোমার নোট",
+        };
+        document.getElementById("stage-label").textContent = labels[stageNum];
+        document.getElementById("progress-bar").style.width =
+          `${(stageNum / 7) * 100}%`;
+      }
+    </script>
+  </body>
+</html>
